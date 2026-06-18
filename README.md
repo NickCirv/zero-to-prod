@@ -1,33 +1,22 @@
-![Banner](banner.svg)
+![zero-to-prod — empty directory to deployed app, timed AI coding speedrun](assets/banner.png)
 
-# zero-to-prod
+<div align="center">
 
-> Empty dir to deployed app. Speedrun.
+**The AI coding speedrun. Start the clock, build with Claude Code, deploy. How fast can you go?**
 
-[![npm version](https://img.shields.io/npm/v/zero-to-prod?color=F87171&label=npm)](https://www.npmjs.com/package/zero-to-prod)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/NickCirv/zero-to-prod?style=flat)](https://github.com/NickCirv/zero-to-prod/stargazers)
+![license](https://img.shields.io/badge/license-MIT-blue?labelColor=0B0A09)
+![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen?labelColor=0B0A09)
+![challenges](https://img.shields.io/badge/challenges-5-8B92F6?labelColor=0B0A09)
+![no config](https://img.shields.io/badge/config-none-brightgreen?labelColor=0B0A09)
 
-## The Problem
+</div>
 
-Everyone says AI makes you 10x faster. Nobody's actually timing it. zero-to-prod is the coding speedrun — start the clock, build with Claude, deploy, stop the clock. Empty directory to production. How fast can you go?
+---
 
-## Quick Start
-
-```bash
-# Start a speedrun
-npx zero-to-prod start express-api
-
-# Check your personal bests
-npx zero-to-prod leaderboard
-```
-
-No API key needed. Just Node.js 18+ and Claude Code.
-
-## Example Output
+Everyone says AI makes you 10x faster. Nobody's actually timing it. `zero-to-prod` sets up the challenge, starts the clock, watches your files as you build, and records your best time. Empty directory to production — the only rule is you have to actually ship.
 
 ```
-$ npx zero-to-prod start express-api
+$ npx github:NickCirv/zero-to-prod start express-api
 
   Challenge: express-api
   Build a REST API with JWT auth, 5+ routes, tests, and deploy config.
@@ -36,7 +25,7 @@ $ npx zero-to-prod start express-api
   CLAUDE.md written. Open Claude Code in that directory to begin.
 
   Timer started. GO.
-  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   Watching for: tests ✗  deploy config ✗  routes ✗
   Elapsed: 00:01:47
 
@@ -50,61 +39,66 @@ $ npx zero-to-prod start express-api
   Personal best for express-api! Saved.
 ```
 
-## Challenges
+## Install
 
-| Challenge | Build This | Completion Criteria |
-|-----------|-----------|-------------------|
-| `express-api` | REST API with auth | 5+ routes, JWT, tests, deploy config |
-| `react-app` | Dashboard with routing | 3+ pages, responsive, deploy config |
-| `next-app` | Blog with SSG | 5+ pages, markdown, SEO, Dockerfile |
-| `flask-api` | Python API with auth | 5+ endpoints, SQLAlchemy, tests |
-| `cli-tool` | Published npm CLI | 3+ commands, tests, --help |
+No npm account needed — runs straight from GitHub:
 
-## Features
+```bash
+npx github:NickCirv/zero-to-prod start express-api
+```
 
-- **Auto-generated challenge spec** — `CLAUDE.md` tells Claude exactly what to build
-- **Live file watcher** — detects tests, deploy config, and routes as you build
-- **Personal leaderboard** — tracks your best times per challenge
-- **No cheating** — must start from an empty directory, timer starts immediately
-- **Any AI tool** — optimised for Claude Code but works with any coding assistant
-
-## How It Works
-
-1. Run `zero-to-prod start <challenge>`
-2. A directory is created with a `CLAUDE.md` challenge spec inside
-3. Open Claude Code in that directory — it reads the spec and starts building
-4. The timer watches for files, tests, and deploy config
-5. When criteria are met, confirm deployment — timer stops
-6. Run is saved to your local leaderboard
-
-## Rules
-
-1. Start from an **empty directory** — no templates, no boilerplate
-2. Use **Claude Code** (or any AI coding tool)
-3. App must **pass tests** and have **deploy configuration**
-4. Time stops when you **confirm deployment**
+Requires Node.js 18+ and Claude Code (`npm install -g @anthropic-ai/claude-code`). No API key for the timer itself.
 
 ## Commands
 
 ```bash
-zero-to-prod start <type>    # Start a speedrun
-zero-to-prod challenges      # List all challenges with specs
-zero-to-prod leaderboard     # View personal best times
-zero-to-prod submit          # Manually log a run
+npx github:NickCirv/zero-to-prod start <challenge>   # Start a timed speedrun
+npx github:NickCirv/zero-to-prod challenges           # List all challenges with full specs
+npx github:NickCirv/zero-to-prod leaderboard          # View your personal best times
+npx github:NickCirv/zero-to-prod submit               # Manually log a completed run
 ```
 
-## Requirements
+| Command | Description |
+|---------|-------------|
+| `start <challenge>` | Creates a fresh working directory, writes a `CLAUDE.md` spec, starts the timer, and watches for completion criteria |
+| `challenges` | Lists all built-in challenges with their stacks and pass/fail criteria |
+| `leaderboard` | Shows your personal best times per challenge, stored locally |
+| `submit` | Interactive prompt to manually record a run (challenge, time, files, tests) |
 
-- Node.js 18+
-- Claude Code installed (`npm install -g @anthropic-ai/claude-code`)
+## Challenges
 
-## See Also
+| Challenge | Build This | Completion Criteria |
+|-----------|------------|---------------------|
+| `express-api` | REST API with auth | 5+ routes, JWT, tests, deploy config |
+| `react-app` | Dashboard with routing | 3+ pages, responsive, deploy config |
+| `next-app` | Blog with SSG | 5+ pages, markdown, SEO, Dockerfile |
+| `flask-api` | Python API with auth | 5+ endpoints, SQLAlchemy, tests |
+| `cli-tool` | Published npm CLI | 3+ commands, tests, `--help` |
 
-- [one-prompt-saas](https://github.com/NickCirv/one-prompt-saas) — Full SaaS from one prompt
-- [sleep-and-ship](https://github.com/NickCirv/sleep-and-ship) — Ship while you sleep
-- [100x-dev](https://github.com/NickCirv/100x-dev) — Track your AI productivity multiplier
-- [vibe-coding](https://github.com/NickCirv/vibe-coding) — Track your coding ratio
+## How it works
 
-## License
+1. Run `zero-to-prod start <challenge>`
+2. A clean directory is created with a `CLAUDE.md` challenge spec inside
+3. Open Claude Code in that directory — it reads the spec and starts building
+4. The live file watcher detects tests, deploy config, and routes as you build
+5. When all criteria are met, confirm deployment — the timer stops
+6. Your time is saved to the local leaderboard
 
-MIT — [NickCirv](https://github.com/NickCirv)
+## Rules
+
+1. Start from an **empty directory** — no templates, no copying existing code
+2. Use **Claude Code** or any AI coding assistant
+3. The app must **pass tests** and include **deploy configuration**
+4. Time stops when you **confirm deployment**
+
+## What it is NOT
+
+- **Not a framework or scaffold generator.** It sets the challenge and watches — Claude builds the actual app.
+- **Not a cloud leaderboard.** Times are stored locally; this is about beating your own personal best.
+- **Not opinionated about your AI tool.** Optimised for Claude Code but works with Cursor, Copilot, or any assistant.
+
+---
+
+<div align="center">
+<sub>Node 18+ · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+</div>
