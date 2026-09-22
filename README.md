@@ -1,104 +1,75 @@
-![zero-to-prod — empty directory to deployed app, timed AI coding speedrun](assets/banner.png)
+![zero-to-prod — Nicholas Ashkar editorial artwork](assets/nicholas-ashkar/banner.png)
 
-<div align="center">
+# zero-to-prod
 
-**The AI coding speedrun. Start the clock, build with Claude Code, deploy. How fast can you go?**
+Time a self-reported application-building challenge from a generated specification.
 
-![license](https://img.shields.io/badge/license-MIT-blue?labelColor=0B0A09)
-![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen?labelColor=0B0A09)
-![challenges](https://img.shields.io/badge/challenges-5-8B92F6?labelColor=0B0A09)
-![no config](https://img.shields.io/badge/config-none-brightgreen?labelColor=0B0A09)
+Creates a temporary challenge directory with CLAUDE.md, displays a timer and records a personal leaderboard. Five challenge types cover example API, web and CLI projects.
 
-</div>
 
----
+<a id="install"></a>
 
-Everyone says AI makes you 10x faster. Nobody's actually timing it. `zero-to-prod` sets up the challenge, starts the clock, watches your files as you build, and records your best time. Empty directory to production — the only rule is you have to actually ship.
+## Quickstart
 
-```
-$ npx github:NickCirv/zero-to-prod start express-api
-
-  Challenge: express-api
-  Build a REST API with JWT auth, 5+ routes, tests, and deploy config.
-
-  Working directory: /tmp/zero-to-prod-express-api-1709123456/
-  CLAUDE.md written. Open Claude Code in that directory to begin.
-
-  Timer started. GO.
-  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  Watching for: tests ✗  deploy config ✗  routes ✗
-  Elapsed: 00:01:47
-
-  [Tests detected] ✓
-  [Deploy config detected] ✓
-  [5+ routes detected] ✓
-
-  Confirm deployment? (y/n): y
-
-  Run complete: 2m 11s
-  Personal best for express-api! Saved.
-```
-
-## Install
-
-No npm account needed — runs straight from GitHub:
+Package runtime requirement: Node.js `>=20`. Git is needed to obtain this pinned source checkout.
 
 ```bash
-npx github:NickCirv/zero-to-prod start express-api
+git clone https://github.com/NickCirv/zero-to-prod.git
+cd zero-to-prod
+git checkout cf445ede3f2c6323d46e743552c307efdcf2b7d6
+npm install --ignore-scripts
+node bin/speedrun.js challenges
 ```
 
-Requires Node.js 18+ and Claude Code (`npm install -g @anthropic-ai/claude-code`). No API key for the timer itself.
+This source-derived example has not been executed in this review. The command lists challenge specifications without creating or deploying an application.
 
-## Commands
+
+
+
+
+<a id="commands"></a>
+
+<a id="challenges"></a>
+
+<a id="how-it-works"></a>
+
+<a id="rules"></a>
+
+## Usage
 
 ```bash
-npx github:NickCirv/zero-to-prod start <challenge>   # Start a timed speedrun
-npx github:NickCirv/zero-to-prod challenges           # List all challenges with full specs
-npx github:NickCirv/zero-to-prod leaderboard          # View your personal best times
-npx github:NickCirv/zero-to-prod submit               # Manually log a completed run
+node bin/speedrun.js leaderboard
+node bin/speedrun.js start express-api
 ```
 
-| Command | Description |
-|---------|-------------|
-| `start <challenge>` | Creates a fresh working directory, writes a `CLAUDE.md` spec, starts the timer, and watches for completion criteria |
-| `challenges` | Lists all built-in challenges with their stacks and pass/fail criteria |
-| `leaderboard` | Shows your personal best times per challenge, stored locally |
-| `submit` | Interactive prompt to manually record a run (challenge, time, files, tests) |
+`start` writes a temporary work directory and asks you to build in another session. `submit` records a manual result. Leaderboard data is stored under `~/.zero-to-prod`.
 
-## Challenges
+[Command reference](docs/REFERENCE.md) covers arguments, modes and output controls.
 
-| Challenge | Build This | Completion Criteria |
-|-----------|------------|---------------------|
-| `express-api` | REST API with auth | 5+ routes, JWT, tests, deploy config |
-| `react-app` | Dashboard with routing | 3+ pages, responsive, deploy config |
-| `next-app` | Blog with SSG | 5+ pages, markdown, SEO, Dockerfile |
-| `flask-api` | Python API with auth | 5+ endpoints, SQLAlchemy, tests |
-| `cli-tool` | Published npm CLI | 3+ commands, tests, `--help` |
 
-## How it works
+<a id="what-it-is-not"></a>
 
-1. Run `zero-to-prod start <challenge>`
-2. A clean directory is created with a `CLAUDE.md` challenge spec inside
-3. Open Claude Code in that directory — it reads the spec and starts building
-4. The live file watcher detects tests, deploy config, and routes as you build
-5. When all criteria are met, confirm deployment — the timer stops
-6. Your time is saved to the local leaderboard
+## Behavior and limits
 
-## Rules
+The implementation does not generate application code, execute tests, deploy or verify a live URL. It detects filenames and asks the user to confirm deployment. The recorded testsPass value is based on the presence of a test-like file, not a test run. Timing results are self-reported practice records, not benchmark evidence. Printed assistant instructions include a permission-bypass flag; review the spec and use your normal approved workflow.
 
-1. Start from an **empty directory** — no templates, no copying existing code
-2. Use **Claude Code** or any AI coding assistant
-3. The app must **pass tests** and include **deploy configuration**
-4. Time stops when you **confirm deployment**
+## Development
 
-## What it is NOT
+Declared package scripts:
 
-- **Not a framework or scaffold generator.** It sets the challenge and watches — Claude builds the actual app.
-- **Not a cloud leaderboard.** Times are stored locally; this is about beating your own personal best.
-- **Not opinionated about your AI tool.** Optimised for Claude Code but works with Cursor, Copilot, or any assistant.
+| Script | Command |
+| --- | --- |
+| `start` | `node src/index.js` |
+| `test` | `node --test` |
 
----
+The smoke test syntax-checks the entrypoint; it does not exercise CLI behavior or integrations.
 
-<div align="center">
-<sub>Node 18+ · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
-</div>
+## Research
+
+[Source review and claim ledger](docs/RESEARCH.md) records revision `cf445ede3f2c`, inspected files and verification gaps.
+
+## License and attribution
+
+Protected license and attribution files remain unchanged: [LICENSE](https://github.com/NickCirv/zero-to-prod/blob/cf445ede3f2c6323d46e743552c307efdcf2b7d6/LICENSE).
+
+[Artwork credits](assets/nicholas-ashkar/CREDITS.md) · [Nicholas Ashkar — consulting](https://nicholashkar.com/#oxblood-contact)
